@@ -7,10 +7,23 @@ import { Menu, X } from 'lucide-react';
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const scrollToContact = (event) => {
+    if (window.location.pathname === '/') {
+      event.preventDefault();
+      setMobileOpen(false);
+      document.getElementById('contact')?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      });
+      window.history.replaceState(null, '', '#contact');
+    }
+  };
+
   const navLinks = [
     { name: 'Home', href: '/' },
     { name: 'About Us', href: '/about' },
-    { name: 'Services', href: '/#services' },
+    { name: 'Services', href: '/services' },
     { name: 'FinOps Platform', href: '/#finops' },
     { name: 'Industries', href: '/industries' },
     { name: 'Partners', href: '/#partners' },
@@ -24,15 +37,13 @@ export default function Navbar() {
           className="flex items-center gap-2.5 justify-self-start font-bold text-2xl tracking-tight"
         >
           <Image
-            src="/assets/logo.jpg"
-            alt=""
-            width={80}
-            height={100}
+            src="/assets/gpheader.webp"
+            alt="GlobusPhere"
+            width={224}
+            height={50}
+            loading="eager"
             className="h-10 w-auto object-contain"
           />
-          <span>
-            Globus<span className="text-cyan-400">Phere</span>
-          </span>
         </Link>
 
         <nav
@@ -52,6 +63,7 @@ export default function Navbar() {
 
         <Link
           href="/#contact"
+          onClick={scrollToContact}
           className="hidden justify-self-end rounded-full bg-cyan-500 px-5 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-cyan-400 lg:block"
         >
           Free Consultation
@@ -91,7 +103,7 @@ export default function Navbar() {
         </nav>
         <Link
           href="/#contact"
-          onClick={() => setMobileOpen(false)}
+          onClick={scrollToContact}
           className="block w-full rounded-xl bg-linear-to-r from-cyan-500 to-blue-600 py-3 text-center text-sm font-semibold text-white"
         >
           Schedule Free Consultation

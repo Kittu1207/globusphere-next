@@ -26,7 +26,9 @@ export default function ContactForm() {
  if (!res.ok) throw new Error(data.error || 'Something went wrong');
  setStatus({
  type: 'success',
- msg: 'Thank you! Our Cloud & AI consulting team will reach out within 24 hours.',
+ msg: data.notificationSent
+ ? 'Thank you! Our Cloud & AI consulting team will reach out within 24 hours.'
+ : 'Your inquiry was received, but the email notification could not be sent. Please contact info@globusphere.com.',
  });
  setFormData({ name: '', email: '', phone: '', service: 'Cloud Services', 
 message: '' });

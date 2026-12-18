@@ -3,7 +3,7 @@ import pool from '@/lib/db';
 
 import { ShieldAlert, Mail, Phone, Clock, CheckCircle2 } from 'lucide-react';
 
-// export const dynamic = 'force-dynamic';
+export const instant = false;
 
 export default async function AdminLeadsPage({ searchParams }) {
  const resolvedParams = await searchParams;

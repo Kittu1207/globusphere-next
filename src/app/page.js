@@ -1,35 +1,22 @@
 
 import React from 'react';
-import Link from 'next/link';
 import pool from '@/lib/db';
 import ContactForm from '@/components/ContactForm';
 import Navbar from '@/components/Navbar';
+import PillarsCarousel from '@/components/PillarsCarousel';
+import { connection } from 'next/server';
 
 export const instant = false;
 
 import {
-  Cloud,
-  Server,
-  ShieldCheck,
-  Cpu,
-  Lock,
-  TrendingDown,
   ArrowRight,
   CheckCircle2,
   Sparkles,
   Terminal
 } from 'lucide-react';
 
-const ICON_MAP = {
-  Cloud,
-  Server,
-  ShieldCheck,
-  Cpu,
-  Lock,
-  TrendingDown
-};
-
 export default async function HomePage() {
+  await connection();
   let services = [];
 
   try {
@@ -58,7 +45,6 @@ export default async function HomePage() {
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 z-0 bg-[#060913]/75"
       />
-
       <div className="relative z-10">
         <Navbar />
 
@@ -228,56 +214,9 @@ export default async function HomePage() {
       </section>
 
       {/* Six Pillars of Excellence */}
-      <section id="services" className="py-24 px-6 max-w-7xl mx-auto">
-
-        <div className="text-center max-w-2xl mx-auto mb-16">
-
-          <span className="text-cyan-400 text-sm font-semibold uppercase tracking-wider">
-            What We Do
-          </span>
-
-          <h2 className="text-3xl md:text-4xl font-bold mt-2">
-            Six Pillars of Excellence
-          </h2>
-
-          <p className="text-slate-400 mt-3">
-            Click any pillar to explore deliverables and architecture solutions.
-          </p>
-
-        </div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-
-          {services.map((service) => {
-            const IconComponent = ICON_MAP[service.icon_name] || Cloud;
-
-            return (
-              <Link
-                key={service.id}
-                href={`/services/${service.slug}`}
-                className="group block p-7 rounded-2xl border border-white/10 bg-white/0.02 hover:bg-white/5 hover:border-cyan-500/40 transition duration-300"
-              >
-
-                <div className="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 mb-5 group-hover:scale-105 transition">
-                  <IconComponent className="w-6 h-6" />
-                </div>
-
-                <h3 className="text-xl font-semibold text-white flex items-center justify-between">
-                  <span>{service.title}</span>
-
-                  <ArrowRight className="w-4 h-4 text-slate-500 group-hover:text-cyan-400 group-hover:translate-x-1 transition" />
-                </h3>
-
-                <p className="text-slate-400 text-sm mt-3 leading-relaxed">
-                  {service.short_desc}
-                </p>
-
-              </Link>
-            );
-          })}
-
-        </div>
-      </section>
+      <PillarsCarousel
+        services={services.map(({ title, slug }) => ({ title, slug }))}
+      />
 
       {/* Technology Partners */}
       <section
@@ -327,7 +266,7 @@ export default async function HomePage() {
       {/* Contact Section */}
       <section
         id="contact"
-        className="py-24 px-6 border-t border-white/10"
+        className="scroll-mt-20 py-24 px-6 border-t border-white/10"
       >
         <div className="max-w-6xl mx-auto grid lg:grid-cols-12 gap-12 items-center">
 
